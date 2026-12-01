@@ -1,6 +1,7 @@
 import {
   HIDDEN_PRODUCT_TAG,
   SHOPIFY_GRAPHQL_API_ENDPOINT,
+  SHOPIFY_STORE_DOMAIN,
 } from "../../shopify/constants";
 
 import {
@@ -27,9 +28,7 @@ import {
   getProductsQuery,
 } from "./queries";
 
-const domain = process.env.SHOPIFY_STORE_DOMAIN
-  ? ensureStartsWith(process.env.SHOPIFY_STORE_DOMAIN, "https://")
-  : "";
+const domain = ensureStartsWith(SHOPIFY_STORE_DOMAIN, "https://");
 const endpoint = `${domain}${SHOPIFY_GRAPHQL_API_ENDPOINT}`;
 const key = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN!;
 
@@ -63,7 +62,9 @@ export async function shopifyFetch<T>({
         ...(variables && { variables }),
       }),
       cache,
-      ...{ next: { tags, revalidate: 60 * 60 * 24 } },
+      ...(cache === "no-store"
+        ? {}
+        : { next: { tags, revalidate: 60 * 60 * 24 } }),
     });
 
     const body = await result.json();
@@ -268,13 +269,16 @@ export async function getCollections({
 export async function getProduct({
   handle,
   tags,
+  cache,
 }: {
   handle: string;
   tags?: string[];
+  cache?: RequestCache;
 }): Promise<Product | undefined> {
   const res = await shopifyFetch<ShopifyProductOperation>({
     query: getProductQuery,
     tags,
+    cache,
     variables: {
       handle,
     },

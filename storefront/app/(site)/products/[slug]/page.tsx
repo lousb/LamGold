@@ -197,6 +197,7 @@ export default async function Page(props: Props) {
             <p className={s.description}>{productPage.description}</p>
           ) : null}
           <CartButton
+            handle={params.slug}
             product={shopifyProduct}
             demo={demo}
             price={price}
@@ -235,6 +236,7 @@ export default async function Page(props: Props) {
               </Accordion>
             </div>
             <CartButton
+              handle={params.slug}
               product={shopifyProduct}
               demo={demo}
               price={price}

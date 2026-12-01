@@ -8,8 +8,16 @@ import React, {
   useReducer,
   useState,
 } from "react";
-import { DEFAULT_CURRENCY_CODE } from "../../../shopify/constants";
-import { Cart, CartItem, Product, ProductVariant } from "../../../shopify/types";
+import {
+  DEFAULT_CURRENCY_CODE,
+  SHOPIFY_STORE_DOMAIN,
+} from "../../../shopify/constants";
+import {
+  Cart,
+  CartItem,
+  Product,
+  ProductVariant,
+} from "../../../shopify/types";
 
 export const CART_STORAGE_KEY = "photon_shopify_cart";
 
@@ -126,7 +134,7 @@ function updateCartTotals(
 function createEmptyCart(): Cart {
   return {
     id: CART_STORAGE_KEY,
-    checkoutUrl: `https://${process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN}/cart/`,
+    checkoutUrl: `https://${SHOPIFY_STORE_DOMAIN}/cart/`,
     totalQuantity: 0,
     lines: [],
     cost: {

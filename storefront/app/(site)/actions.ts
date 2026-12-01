@@ -3,6 +3,34 @@
 import { draftMode } from "next/headers";
 import { z } from "zod";
 
+import { getProduct } from "../../data/shopify";
+import type { Product } from "../../shopify/types";
+
+/**
+ * Fresh Shopify product for Add To Cart, straight from the Storefront API
+ * (no cache). Used when the product page was rendered without one, so a
+ * stale or failed build-time fetch can't leave the button dead.
+ */
+export async function getCartProduct(handle: string): Promise<Product | null> {
+  if (!/^[a-z0-9-]{1,255}$/i.test(handle)) return null;
+  if (!process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN) {
+    console.error("Add to cart: SHOPIFY_STOREFRONT_ACCESS_TOKEN is not set");
+    return null;
+  }
+  try {
+    const product = await getProduct({ handle, cache: "no-store" });
+    if (!product) {
+      console.error(
+        `Add to cart: no Shopify product with handle "${handle}" on the Storefront API (is it published to the headless channel?)`,
+      );
+    }
+    return product ?? null;
+  } catch (error) {
+    console.error("Add to cart: Shopify product fetch failed", error);
+    return null;
+  }
+}
+
 export async function disableDraftMode() {
   "use server";
   await Promise.allSettled([
@@ -89,7 +117,10 @@ export async function enquiryAction(
   try {
     const res = await fetch(webhook, {
       method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json" },
+      headers: {
+        "content-type": "application/json",
+        accept: "application/json",
+      },
       body: JSON.stringify({ ...data, _subject: "LamGold custom enquiry" }),
     });
     if (!res.ok) throw new Error(`Enquiry webhook responded ${res.status}`);
