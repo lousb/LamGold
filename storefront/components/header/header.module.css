@@ -1,21 +1,27 @@
 /*
  * Header
- * Desktop: fixed bar 20px from top/left, 100vw - 40px wide, 31px tall.
- * Text starts at x 30 / 660 / 1290 in the 1920 frame.
+ * Desktop: fixed bar 20px in from each side, 31px tall, 10px padding.
+ * Columns follow the three tiles, so Shop All / Custom / Index each sit
+ * 20px into tiles 1 / 2 / 3 and Cart sits 20px in from tile 3's right edge.
+ * left/right (not 100vw) keep it off the scrollbar where one is shown.
  * Mobile: no bar - "Cart (0)" top right, "Back" top left (not on Home).
  */
 
 .header {
   position: fixed;
   top: 20px;
+  right: 20px;
   left: 20px;
   z-index: var(--header-z-index);
-  width: calc(100vw - 40px);
 }
 
 .bar {
   display: grid;
-  grid-template-columns: 630fr 630fr 600fr;
+  /* Tile width = (bar content + 20px) / 3; each column = tile + gutter */
+  grid-template-columns:
+    calc((100% + 20px) / 3 + 10px)
+    calc((100% + 20px) / 3 + 10px)
+    minmax(0, 1fr);
   align-items: center;
   height: 31px;
   padding: 0 10px;
@@ -39,7 +45,8 @@
 }
 
 .bar a:hover,
-.bar button:hover {
+.bar button:hover,
+.bar .active {
   text-decoration: underline;
 }
 

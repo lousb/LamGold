@@ -5,6 +5,7 @@ import { sanityFetch } from "../../data/sanity";
 import { SETTINGS_QUERY } from "../../data/sanity/queries";
 import { OverlayTrigger } from "../overlays/overlay-context";
 import { BackLink } from "./back-link";
+import { ShopAllLink } from "./shop-all-link";
 import s from "./header.module.css";
 
 /** Shown until Site Settings → Footer → Products is filled in */
@@ -15,7 +16,8 @@ const capitalise = (value: string) =>
 
 /**
  * Desktop (Home design): fixed bar 20px from the top/left, 100vw - 40px wide,
- * product types / Custom / Index + Cart.
+ * Shop All (Home) / product types / Custom / Index + Cart. Custom and
+ * Index start the same distance into tiles 2 and 3 as Shop All does in tile 1.
  * Mobile: just "Cart (0)" top right, plus "Back" on every page but Home.
  */
 export async function Header() {
@@ -30,6 +32,10 @@ export async function Header() {
     <header className={s.header}>
       <nav className={s.bar} aria-label="Main">
         <ul role="list" className={`${s.products} ${s.desktop}`}>
+          <li>
+            <ShopAllLink activeClassName={s.active} />
+            {productTypes.length ? "," : ""}
+          </li>
           {productTypes.map((type, i) => (
             <li key={type}>
               <Link href={`/products?type=${type}`}>

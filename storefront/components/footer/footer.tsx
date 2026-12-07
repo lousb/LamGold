@@ -1,9 +1,9 @@
-import Image from "next/image";
+// import Image from "next/image";
 import Link from "next/link";
 
 import { sanityFetch } from "../../data/sanity";
 import { SETTINGS_QUERY } from "../../data/sanity/queries";
-import { urlForImage } from "../../sanity/utils";
+// import { urlForImage } from "../../sanity/utils";
 import SanityLink from "../sanity-link";
 import { Wordmark } from "../wordmark/wordmark";
 import { FooterNewsletter } from "./footer-newsletter";
@@ -34,7 +34,8 @@ const capitalise = (value: string) =>
 export async function Footer() {
   const { data: settings } = await sanityFetch({ query: SETTINGS_QUERY });
   const footer = settings?.footer;
-  const footerImage = urlForImage(settings?.footerImage)?.width(800).url();
+  // Footer image hidden at the client's request (Dec 2026)
+  // const footerImage = urlForImage(settings?.footerImage)?.width(800).url();
 
   const productTypes = footer?.productTypes?.length
     ? footer.productTypes
@@ -100,7 +101,7 @@ export async function Footer() {
         <FooterNewsletter />
       </section>
 
-      {/* Site Settings → Footer image (grey placeholder until it's set) */}
+      {/* Footer image hidden at the client's request (Dec 2026).
       <div className={`span-full ${s.imageRow}`}>
         <div className={s.image}>
           {footerImage ? (
@@ -113,6 +114,7 @@ export async function Footer() {
           ) : null}
         </div>
       </div>
+      */}
 
       <div className={`span-full ${s.logo}`}>
         <Wordmark />

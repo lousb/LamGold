@@ -90,7 +90,14 @@
   }
 }
 
-/* Mobile: everything at full strength, specs under each name */
+/* Index is desktop only (client request, Dec 2026) */
+@media (max-width: 767px) {
+  .index {
+    display: none;
+  }
+}
+
+/* Mobile layout, kept in case the Index comes back on mobile */
 @media (max-width: 767px) {
   .index {
     height: auto;

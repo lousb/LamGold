@@ -105,29 +105,31 @@
 
 /* ---------- Story ---------- */
 
+/* Heading top left, body bottom right (mobile: body along the bottom) */
 .story {
   grid-template-rows: auto 1fr;
   min-height: calc(var(--tile-height) + 18px);
   line-height: var(--line-height-tight);
 }
 
+.storyHeading {
+  grid-column: 1 / 9;
+  grid-row: 1;
+  padding-top: 9px;
+  font: inherit;
+}
+
 .storyBody {
   grid-column: 17 / -1;
-  padding-top: 9px;
+  grid-row: 2;
+  align-self: end;
+  margin-bottom: 3px;
   text-align: justify;
   hyphens: auto;
 }
 
 .storyBody p + p {
   margin-top: var(--line-height-tight);
-}
-
-.storyHeading {
-  grid-column: 5 / 9;
-  grid-row: 2;
-  align-self: end;
-  margin-bottom: 3px;
-  font: inherit;
 }
 
 @media (max-width: 767px) {
@@ -137,14 +139,13 @@
     margin-top: -10px;
   }
 
-  .storyBody {
+  .storyHeading {
     grid-column: 1 / -1;
     padding-top: 8px;
   }
 
-  .storyHeading {
+  .storyBody {
     grid-column: 1 / -1;
     margin-bottom: 5px;
-    text-align: right;
   }
 }

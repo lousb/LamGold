@@ -1,7 +1,10 @@
 /*
  * Slide-out panels (Cart / Custom Enquiry Overlay designs)
- * Desktop: 646.6 x 1080 in the 1920 frame - columns 17-24 plus the gutter
- * and margin either side of them (Cart on the right, Enquiry on the left).
+ * Desktop: full height, a third of the page (Cart on the right, Enquiry on
+ * the left). Widths use % of the viewport rather than --panel-width (100vw),
+ * so they stay on the tiles when a scrollbar is showing.
+ * Cart: tile 3 plus the gutter and margin either side of it.
+ * Enquiry: margin + tile 1 only, so it stops at tile 1's right edge.
  * White, black type, 10px in. "Close" top right, black bar at the bottom.
  * Mobile: full screen, 20px in, full-bleed bar.
  */
@@ -16,7 +19,7 @@
   z-index: 30;
   display: flex;
   flex-direction: column;
-  width: calc(var(--panel-width) + 20px);
+  width: calc((100% - 40px) / 3 + 20px);
   padding: 0 10px;
   background: #fff;
   color: #000;
@@ -35,6 +38,8 @@
 
 .left {
   left: 0;
+  width: calc((100% - 40px) / 3 + 10px);
+  padding-right: 0;
   transform: translateX(-100%);
 }
 
@@ -91,8 +96,9 @@
 }
 
 @media (max-width: 767px) {
-  .panel {
-    width: 100vw;
+  .panel,
+  .left {
+    width: 100%;
     padding: 0 20px;
     line-height: var(--line-height);
   }
