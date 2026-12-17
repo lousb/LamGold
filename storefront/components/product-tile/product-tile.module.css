@@ -55,6 +55,17 @@
   transform: translateX(-50%);
 }
 
+/*
+ * First row (desktop): the fixed header ends 51px from the top of the page
+ * (20px + 31px) and the row starts 10px down, so 61px puts the thumbnails
+ * 20px under the header.
+ */
+@media (min-width: 768px) {
+  .firstRow .thumbnails {
+    top: 61px;
+  }
+}
+
 .thumbnails li {
   flex: 0 1 auto;
   min-width: 0;

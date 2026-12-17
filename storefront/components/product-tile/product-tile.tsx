@@ -20,9 +20,12 @@ import s from "./product-tile.module.css";
 export function ProductTile({
   product,
   priority = false,
+  firstRow = false,
 }: {
   product: ProductCard;
   priority?: boolean;
+  /** First row on the page: thumbnails drop to sit 20px under the header */
+  firstRow?: boolean;
 }) {
   const images = productImages(product);
   const [active, setActive] = useState(0);
@@ -34,7 +37,7 @@ export function ProductTile({
   );
 
   return (
-    <article className={s.tile}>
+    <article className={`${s.tile} ${firstRow ? s.firstRow : ""}`}>
       <NextLink href={href} className={s.link} aria-label={product.title ?? ""}>
         {current ? (
           <NextImage

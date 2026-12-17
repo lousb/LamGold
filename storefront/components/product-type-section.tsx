@@ -46,6 +46,7 @@ export function ProductTypeSection({
             key={product._id}
             product={product}
             priority={index === 0 && i < 3}
+            firstRow={index === 0 && i < 3}
           />,
           <Band key={`${product._id}-band`} mobileOnly={bandMobileOnly} />,
         ];
