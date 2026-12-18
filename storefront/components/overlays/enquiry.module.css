@@ -81,8 +81,10 @@ textarea.input:not(:placeholder-shown) + .placeholder {
   visibility: hidden;
 }
 
+/* Field 05: no rule underneath (client request, Dec 2026) */
 .tall {
   align-items: flex-start;
+  border-bottom: 0;
 }
 
 .tall textarea.input {

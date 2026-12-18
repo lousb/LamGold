@@ -13,7 +13,7 @@ import {
 } from "../footer/footer";
 import { OverlayTrigger } from "../overlays/overlay-context";
 import SanityLink from "../sanity-link";
-import { BackLink } from "./back-link";
+// import { BackLink } from "./back-link";
 import { MobileMenu } from "./mobile-menu";
 import m from "./mobile-menu.module.css";
 import { ShopAllLink } from "./shop-all-link";
@@ -26,8 +26,8 @@ const capitalise = (value: string) =>
  * Desktop (Home design): fixed bar 20px from the top/left, 100vw - 40px wide,
  * Shop All (Home) / product types / Custom / Index + Cart. Custom and
  * Index start the same distance into tiles 2 and 3 as Shop All does in tile 1.
- * Mobile: "Cart (0)" top right; top left is "Menu" on Home and "Back" on
- * every other page. Menu opens the full-page mobile menu.
+ * Mobile: "Menu" top left and "Cart (0)" top right on every page. Menu
+ * opens the full-page mobile menu.
  */
 export async function Header() {
   const { data: settings } = await sanityFetch({ query: SETTINGS_QUERY });
@@ -65,7 +65,9 @@ export async function Header() {
           <OverlayTrigger name="enquiry">Custom</OverlayTrigger>
         </div>
 
+        {/* Mobile "Back" replaced by Menu on every page (Dec 2026)
         <BackLink className={s.back} />
+        */}
 
         <MobileMenu className={s.menuButton}>
           <ul role="list" className={`${m.group} ${m.types}`}>

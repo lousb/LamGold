@@ -8,7 +8,7 @@ import s from "./mobile-menu.module.css";
 
 /**
  * Mobile only (LAMGOLD Dev Dispatch menu mockup): "Menu" top left opposite
- * Cart, fixed as you scroll. Opens a full-page black menu with "Close" in
+ * Cart on every page, fixed as you scroll. Opens a full-page black menu with "Close" in
  * the same spot. The links come from the server (Site Settings).
  */
 export function MobileMenu({

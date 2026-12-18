@@ -103,7 +103,9 @@
 
 /* Full-width wordmark */
 
+/* With the image hidden, the wordmark keeps the gap it had under it */
 .logo {
+  margin-top: 100px;
   color: inherit;
 }
 
@@ -151,6 +153,10 @@
   .imageRow {
     padding-top: 58px;
     padding-bottom: 66px;
+  }
+
+  .logo {
+    margin-top: 66px;
   }
 
   .image {

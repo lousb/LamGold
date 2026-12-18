@@ -1,11 +1,13 @@
 /*
  * Individual Product Page
- * Desktop (1920 x 1080): 10px top, 8-column panels 910px tall (the tile
- * height), LAMGOLD band - one screen. Type 16px: lines 21px, paragraphs 18px.
+ * Desktop (1920 x 1080): 8-column panels 910px tall (the tile height),
+ * LAMGOLD band. Type 16px: lines 21px, paragraphs 18px.
+ * The panels start 20px under the fixed header bar (it ends 51px down),
+ * so the header no longer covers the top of the image.
  */
 
 .panels {
-  padding-top: 10px;
+  padding-top: 71px;
 }
 
 .left,
