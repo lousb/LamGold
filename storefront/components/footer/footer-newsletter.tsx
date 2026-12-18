@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { newsletterAction } from "../../app/(site)/actions";
 import s from "./footer.module.css";
 
-export function FooterNewsletter() {
+export function FooterNewsletter({ id = "footer-email" }: { id?: string }) {
   const [state, dispatch, isPending] = useActionState(newsletterAction, "idle");
 
   if (state === "success") {
@@ -16,11 +16,11 @@ export function FooterNewsletter() {
     <>
       <p>Signup and get access to exclusive news and launches:</p>
       <form className={s.form} action={dispatch}>
-        <label htmlFor="footer-email" className="visually-hidden">
+        <label htmlFor={id} className="visually-hidden">
           Email address
         </label>
         <input
-          id="footer-email"
+          id={id}
           className={s.input}
           name="email"
           type="email"

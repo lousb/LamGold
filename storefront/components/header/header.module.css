@@ -4,7 +4,8 @@
  * Columns follow the three tiles, so Shop All / Custom / Index each sit
  * 20px into tiles 1 / 2 / 3 and Cart sits 20px in from tile 3's right edge.
  * left/right (not 100vw) keep it off the scrollbar where one is shown.
- * Mobile: no bar - "Cart (0)" top right, "Back" top left (not on Home).
+ * Mobile: no bar - "Cart (0)" top right; top left "Menu" on Home, "Back"
+ * everywhere else. 16px down puts the cap height 20px from the top.
  */
 
 .header {
@@ -68,7 +69,8 @@
   justify-content: space-between;
 }
 
-.back {
+.back,
+.menuButton {
   display: none;
 }
 
@@ -93,8 +95,9 @@
     margin-left: auto;
   }
 
-  /* "Back" on every page except Home */
-  body:not(:has([data-page="home"])) .back {
+  /* "Back" on every page except Home, "Menu" on Home */
+  body:not(:has([data-page="home"])) .back,
+  body:has([data-page="home"]) .menuButton {
     display: block;
   }
 }

@@ -65,14 +65,16 @@
 }
 
 /*
- * Mobile (360 x 800): the first screen holds the title (~55px down), the
- * image centred, the spec row and a full-bleed Add To Cart ending at the
- * bottom of the viewport. Description and accordions follow.
+ * Mobile (Dev Dispatch product mockup, 360 frame): image 20px under the
+ * header's cap height, then number + title, the specs as ruled rows
+ * (29px each), a 31px full-width Add To Cart, description, accordions and
+ * the band. Gaps are measured on the type's cap height as in the design.
  */
 @media (max-width: 767px) {
   .panels {
-    grid-template-rows: 76px calc(100svh - 148px) 21px 51px auto auto;
-    padding-top: 0;
+    display: flex;
+    flex-direction: column;
+    padding-top: 51px;
   }
 
   .left,
@@ -82,31 +84,36 @@
     display: contents;
   }
 
-  .title,
-  .center > *,
-  .specs,
-  .rightButton,
-  .description,
-  .details {
-    grid-column: 1 / -1;
+  .center > * {
+    order: 1;
   }
 
+  /* 19px from the image to the title's cap height */
   .title {
-    grid-row: 1;
-    align-self: end;
+    order: 2;
+    margin-top: 14px;
   }
 
   .number {
     flex-basis: calc(var(--grid-col) + var(--grid-gutter));
   }
 
-  .center > * {
-    grid-row: 2;
-    align-self: center;
+  /* One row per value: rule above (and under the last), 9px to the cap */
+  .specs {
+    order: 3;
+    display: block;
+    margin-top: 68px;
+    line-height: var(--line-height-tight);
   }
 
-  .specs {
-    grid-row: 3;
+  .specs > ul {
+    padding: 4px 0 6px;
+    border-top: 1px solid currentColor;
+    text-align: left !important;
+  }
+
+  .specs > ul:last-child {
+    border-bottom: 1px solid currentColor;
   }
 
   .leftButton {
@@ -114,23 +121,23 @@
   }
 
   .rightButton {
-    grid-row: 4;
+    order: 4;
     width: auto;
-    margin: 0 calc(var(--grid-margin) * -1);
+    margin: 71px calc(var(--grid-margin) * -1) 0;
   }
 
   .description {
-    grid-row: 5;
-    margin-top: 9px;
+    order: 5;
+    margin-top: 54px;
   }
 
   .details {
-    grid-row: 6;
-    margin-top: 23px;
+    order: 6;
+    margin-top: 50px;
   }
 
   .band {
-    margin-top: -2.5px;
-    margin-bottom: 9px;
+    margin-top: 37px;
+    margin-bottom: 6px;
   }
 }

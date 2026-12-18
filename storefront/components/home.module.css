@@ -63,10 +63,16 @@
   margin-top: 40px;
 }
 
+/*
+ * Mobile (Dev Dispatch Frame 233): image first, then description, options,
+ * accordions and the button, 60px apart measured on the type's cap height.
+ */
 @media (max-width: 767px) {
+  /* The band above already gives the 10px */
   .customPanels {
     display: flex;
     flex-direction: column;
+    padding-top: 0;
   }
 
   .customLeft,
@@ -74,23 +80,22 @@
     display: contents;
   }
 
-  .customDescription {
+  .customImage {
     order: 1;
-    margin-top: 0;
+  }
+
+  .customDescription {
+    order: 2;
+    margin-top: 56px;
   }
 
   .desktopButton {
     display: none !important;
   }
 
-  .customImage {
-    order: 2;
-    margin-top: 53px;
-  }
-
   .customSpecs {
     order: 3;
-    margin-top: 55px;
+    margin-top: 51px;
   }
 
   .customFooter {
@@ -98,8 +103,10 @@
     margin-top: 43px;
   }
 
+  /* Inside the column on mobile, so its label sits 10px in */
   .customButton {
     margin-top: 60px;
+    padding: 0 10px;
   }
 }
 

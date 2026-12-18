@@ -8,6 +8,7 @@ import { buttonClassName } from "../../../../components/ui/cta-button";
 import { Product, ProductVariant } from "../../../../shopify/types";
 import { getCartProduct } from "../../actions";
 import { useCart } from "../../_cart/cart-context";
+import { useSelectedVariant, useVariantPrice } from "./variant-options";
 
 /** Sanity data used for a demo cart line when Shopify isn't connected */
 export type DemoCartProduct = {
@@ -47,8 +48,9 @@ function demoProduct(demo: DemoCartProduct): {
 }
 
 /**
- * "Add To Cart ... AU$ 780" bar. Adds the first available variant (the
- * design has no option picker) and slides the cart in.
+ * "Add To Cart ... AU$ 780" bar. Adds the variant picked in the specs (see
+ * variant-options.tsx), or the first available one when the product has a
+ * single variant, and slides the cart in.
  *
  * The page passes the Shopify product it fetched while rendering. If that
  * came back empty (page built before the store was connected, a cached
@@ -73,6 +75,8 @@ export function CartButton({
   const { openOverlay } = useOverlay();
   const [product, setProduct] = useState(initialProduct);
   const [pending, setPending] = useState(false);
+  const selectedVariant = useSelectedVariant();
+  const shownPrice = useVariantPrice(price);
 
   // Page rendered without the Shopify product: fetch it fresh
   useEffect(() => {
@@ -86,7 +90,9 @@ export function CartButton({
     };
   }, [handle, initialProduct, demo]);
 
-  const soldOut = !!product && !product.availableForSale;
+  const soldOut =
+    (!!product && !product.availableForSale) ||
+    (!!selectedVariant && !selectedVariant.availableForSale);
 
   const add = async () => {
     let source: Product | null = product;
@@ -99,7 +105,10 @@ export function CartButton({
     if (!source && demo) source = demoProduct(demo).product;
 
     const variant =
-      source?.variants.find((v) => v.availableForSale) ?? source?.variants[0];
+      (selectedVariant &&
+        source?.variants.find((v) => v.id === selectedVariant.id)) ||
+      source?.variants.find((v) => v.availableForSale) ||
+      source?.variants[0];
 
     if (!source || !variant) {
       toast.error("Sorry, this piece couldn't be added. Please try again.");
@@ -124,7 +133,7 @@ export function CartButton({
       <span>
         {soldOut ? "Out Of Stock" : pending ? "Adding…" : "Add To Cart"}
       </span>
-      <span>{price}</span>
+      <span>{shownPrice}</span>
     </button>
   );
 }

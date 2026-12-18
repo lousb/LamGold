@@ -13,8 +13,8 @@ import s from "./footer.module.css";
  * Placeholder content from the Footer/Desktop design, shown until the
  * matching fields are filled in under Site Settings → Footer in Sanity.
  */
-const PLACEHOLDER_PRODUCT_TYPES = ["chains", "bracelets", "earrings", "pendants"];
-const PLACEHOLDER_INFO_LINKS = [
+export const PLACEHOLDER_PRODUCT_TYPES = ["chains", "bracelets", "earrings", "pendants"];
+export const PLACEHOLDER_INFO_LINKS = [
   { label: "Karat Guide", url: "/karat-guide" },
   { label: "Necklace Size Guide", url: "/necklace-size-guide" },
   { label: "Shipping and Returns", url: "/shipping-and-returns" },
@@ -22,7 +22,7 @@ const PLACEHOLDER_INFO_LINKS = [
   { label: "Terms & Conditions", url: "/terms-and-conditions" },
   { label: "Privacy Policy", url: "/privacy-policy" },
 ];
-const PLACEHOLDER_CONNECT_LINKS = [
+export const PLACEHOLDER_CONNECT_LINKS = [
   { label: "Instagram", url: "#" },
   { label: "Tik Tok", url: "#" },
   { label: "Are.na", url: "#" },

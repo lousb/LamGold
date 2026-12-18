@@ -3,9 +3,13 @@
   padding-top: 10px;
 }
 
+/*
+ * Mobile: same space under "Menu / Cart (0)" as above them - their cap
+ * height runs 20-31px from the top, so the first tile starts at 51px.
+ */
 @media (max-width: 767px) {
   .home {
-    padding-top: 79.5px;
+    padding-top: 51px;
   }
 }
 

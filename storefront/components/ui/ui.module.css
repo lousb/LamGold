@@ -97,10 +97,11 @@
   cursor: default;
 }
 
+/* Mobile: thinner 31px bar (Dev Dispatch update), label 20px in */
 @media (max-width: 767px) {
   .button {
     align-items: center;
-    height: 51px;
+    height: 31px;
     padding: 0 20px;
   }
 }

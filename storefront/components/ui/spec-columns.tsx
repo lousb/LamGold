@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 import s from "./ui.module.css";
 
 /**
@@ -10,7 +12,7 @@ export function SpecColumns({
   className = "",
   inset = false,
 }: {
-  columns: [string[], string[], string[], string[]];
+  columns: [ReactNode[], ReactNode[], ReactNode[], ReactNode[]];
   className?: string;
   /** Mobile index rows start at column 2 */
   inset?: boolean;

@@ -32,6 +32,7 @@ export type CustomPieceSectionBlock = {
  * A row of example products, then three panels: description + enquiry
  * button / main image / options table, Materials + Specifications,
  * Shipping and a second enquiry button. LAMGOLD band underneath.
+ * Mobile: image, description, options, accordions, button (60px apart).
  */
 export function CustomPieceSection({
   block,
@@ -57,9 +58,8 @@ export function CustomPieceSection({
         <div className={s.rows}>
           {products.map((product, i) => [
             <ProductTile key={product._id} product={product} />,
-            i < products.length - 1 ? (
-              <Band key={`${product._id}-band`} mobileOnly />
-            ) : null,
+            // Mobile: a band after every example, the last one included
+            <Band key={`${product._id}-band`} mobileOnly />,
           ])}
         </div>
       ) : null}

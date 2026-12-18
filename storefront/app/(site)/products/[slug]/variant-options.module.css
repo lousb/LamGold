@@ -1,0 +1,34 @@
+/*
+ * Spec picker: the value with a 7 x 6 chevron after it (desktop) or on the
+ * right of its row (mobile, x 333 in the 360 frame). The native select sits
+ * invisibly on top so the phone's own picker opens.
+ */
+
+.picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.chevron {
+  flex: none;
+}
+
+.select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .picker {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+}

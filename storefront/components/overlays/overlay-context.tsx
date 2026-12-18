@@ -2,7 +2,7 @@
 
 import { createContext, ReactNode, useContext, useMemo, useState } from "react";
 
-export type OverlayName = "cart" | "enquiry";
+export type OverlayName = "cart" | "enquiry" | "menu";
 
 type OverlayContextType = {
   open: OverlayName | null;
@@ -12,7 +12,7 @@ type OverlayContextType = {
 
 const OverlayContext = createContext<OverlayContextType | undefined>(undefined);
 
-/** Which slide-out panel (Cart / Custom Enquiry) is open, if any */
+/** Which overlay (Cart / Custom Enquiry / mobile Menu) is open, if any */
 export function OverlayProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState<OverlayName | null>(null);
 

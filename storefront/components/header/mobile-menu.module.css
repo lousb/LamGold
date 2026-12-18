@@ -1,0 +1,88 @@
+/*
+ * Mobile menu (LAMGOLD Dev Dispatch, menu mockup): full page, black, white
+ * 16/18 type, 20px in from the left. Measured from the top of "Close", the
+ * groups start 69 / 185 / 265 / 411px down: product types, Custom, Info
+ * links, Connect links. The newsletter sits at the bottom, its rule 52px
+ * up from the bottom edge.
+ */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--header-z-index) + 30);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 52px;
+  overflow-y: auto;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .menu {
+    display: none;
+  }
+}
+
+.menu a,
+.menu button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Same spot and line as "Menu" / "Cart (0)" in the header */
+.close {
+  align-self: flex-start;
+  line-height: 19px !important;
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group li {
+  display: block;
+}
+
+/* Product types: 69px under the top of "Close" (19px line, 18px lines) */
+.types {
+  margin-top: 50px;
+}
+
+.custom,
+.info {
+  margin-top: 44px;
+}
+
+.connect {
+  margin-top: 38px;
+}
+
+.newsletter {
+  margin-top: auto;
+  padding-top: 40px;
+}
+
+.newsletter p {
+  margin: 0;
+}
+
+/* Footer form, white on black: 27px between the text and the field */
+.newsletter form {
+  margin-top: 27px;
+}

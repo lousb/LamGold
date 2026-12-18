@@ -3,13 +3,21 @@ import Link from "next/link";
 import { LocalCart } from "../../app/(site)/_cart/local-cart";
 import { sanityFetch } from "../../data/sanity";
 import { SETTINGS_QUERY } from "../../data/sanity/queries";
+import {
+  FooterNewsletter,
+} from "../footer/footer-newsletter";
+import {
+  PLACEHOLDER_CONNECT_LINKS,
+  PLACEHOLDER_INFO_LINKS,
+  PLACEHOLDER_PRODUCT_TYPES,
+} from "../footer/footer";
 import { OverlayTrigger } from "../overlays/overlay-context";
+import SanityLink from "../sanity-link";
 import { BackLink } from "./back-link";
+import { MobileMenu } from "./mobile-menu";
+import m from "./mobile-menu.module.css";
 import { ShopAllLink } from "./shop-all-link";
 import s from "./header.module.css";
-
-/** Shown until Site Settings → Footer → Products is filled in */
-const PLACEHOLDER_PRODUCT_TYPES = ["chains", "bracelets", "earrings", "pendants"];
 
 const capitalise = (value: string) =>
   value.charAt(0).toUpperCase() + value.slice(1);
@@ -18,7 +26,8 @@ const capitalise = (value: string) =>
  * Desktop (Home design): fixed bar 20px from the top/left, 100vw - 40px wide,
  * Shop All (Home) / product types / Custom / Index + Cart. Custom and
  * Index start the same distance into tiles 2 and 3 as Shop All does in tile 1.
- * Mobile: just "Cart (0)" top right, plus "Back" on every page but Home.
+ * Mobile: "Cart (0)" top right; top left is "Menu" on Home and "Back" on
+ * every other page. Menu opens the full-page mobile menu.
  */
 export async function Header() {
   const { data: settings } = await sanityFetch({ query: SETTINGS_QUERY });
@@ -27,6 +36,12 @@ export async function Header() {
   const productTypes = settings?.footer?.productTypes?.length
     ? settings.footer.productTypes
     : PLACEHOLDER_PRODUCT_TYPES;
+  const infoLinks = settings?.footer?.infoLinks?.length
+    ? settings.footer.infoLinks
+    : null;
+  const connectLinks = settings?.footer?.connectLinks?.length
+    ? settings.footer.connectLinks
+    : null;
 
   return (
     <header className={s.header}>
@@ -51,6 +66,55 @@ export async function Header() {
         </div>
 
         <BackLink className={s.back} />
+
+        <MobileMenu className={s.menuButton}>
+          <ul role="list" className={`${m.group} ${m.types}`}>
+            {productTypes.map((type) => (
+              <li key={type}>
+                <Link href={`/products?type=${type}`}>{capitalise(type)}</Link>
+              </li>
+            ))}
+          </ul>
+          {/* Index is desktop only, so the mobile menu leaves it out */}
+          <ul role="list" className={`${m.group} ${m.custom}`}>
+            <li>
+              <OverlayTrigger name="enquiry">Custom</OverlayTrigger>
+            </li>
+          </ul>
+          <ul role="list" className={`${m.group} ${m.info}`}>
+            {infoLinks
+              ? infoLinks.map((link) => (
+                  <li key={link._key}>
+                    <SanityLink link={link} showExternalArrow={false}>
+                      {link.label}
+                    </SanityLink>
+                  </li>
+                ))
+              : PLACEHOLDER_INFO_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.url}>{link.label}</Link>
+                  </li>
+                ))}
+          </ul>
+          <ul role="list" className={`${m.group} ${m.connect}`}>
+            {connectLinks
+              ? connectLinks.map((link) => (
+                  <li key={link._key}>
+                    <SanityLink link={link} showExternalArrow={false}>
+                      {link.label}
+                    </SanityLink>
+                  </li>
+                ))
+              : PLACEHOLDER_CONNECT_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <a href={link.url}>{link.label}</a>
+                  </li>
+                ))}
+          </ul>
+          <div className={m.newsletter}>
+            <FooterNewsletter id="menu-email" />
+          </div>
+        </MobileMenu>
 
         <div className={`${s.section} ${s.split}`}>
           <Link href="/#index" className={s.desktop}>

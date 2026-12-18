@@ -28,6 +28,7 @@ import { resolveOpenGraphImage } from "../../../../sanity/utils";
 import { Product } from "../../../../shopify/types";
 import { CartButton } from "./cart-button";
 import s from "./page.module.css";
+import { SpecValue, VariantProvider } from "./variant-options";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -78,9 +79,9 @@ export async function generateMetadata(
  *   right: spec row centred, accordions + Add To Cart at the bottom
  * then the LAMGOLD band.
  *
- * Mobile (360 x 800): Back / Cart, number + title, image centred, spec row
- * and a full-width Add To Cart filling the first screen; description and
- * accordions below.
+ * Mobile (Dev Dispatch update): Back / Cart, image, number + title, the
+ * specs as ruled rows (pickers where the product has variants), a thin
+ * full-width Add To Cart, description, accordions.
  */
 export default async function Page(props: Props) {
   const params = await props.params;
@@ -187,64 +188,77 @@ export default async function Page(props: Props) {
         />
       ) : null}
 
-      <div className={`grid ${s.panels}`}>
-        <div className={s.left}>
-          <h1 className={s.title}>
-            <span className={s.number}>{number}</span>
-            <span>{productPage.title}</span>
-          </h1>
-          {productPage.description ? (
-            <p className={s.description}>{productPage.description}</p>
-          ) : null}
-          <CartButton
-            handle={params.slug}
-            product={shopifyProduct}
-            demo={demo}
-            price={price}
-            className={s.leftButton}
-          />
-        </div>
-
-        <div className={s.center}>
-          <Gallery
-            images={images}
-            priority
-            placeholderThumbnails={productPage.placeholder ? 5 : 0}
-          />
-        </div>
-
-        <div className={s.right}>
-          <SpecColumns
-            className={s.specs}
-            columns={[[karat], [thickness], [length], [weight]]}
-          />
-          <div className={s.rightFooter}>
-            <div className={s.details}>
-              <Accordion title="Materials + Specifications">
-                {productPage.materialsAndSpecifications ? (
-                  <CustomPortableText
-                    value={productPage.materialsAndSpecifications}
-                  />
-                ) : null}
-              </Accordion>
-              <Accordion title="Shipping, Returns + Warranties">
-                {productPage.shippingReturnsWarranty ? (
-                  <CustomPortableText
-                    value={productPage.shippingReturnsWarranty}
-                  />
-                ) : null}
-              </Accordion>
-            </div>
+      <VariantProvider product={shopifyProduct}>
+        <div className={`grid ${s.panels}`}>
+          <div className={s.left}>
+            <h1 className={s.title}>
+              <span className={s.number}>{number}</span>
+              <span>{productPage.title}</span>
+            </h1>
+            {productPage.description ? (
+              <p className={s.description}>{productPage.description}</p>
+            ) : null}
             <CartButton
               handle={params.slug}
               product={shopifyProduct}
               demo={demo}
               price={price}
-              className={s.rightButton}
+              className={s.leftButton}
             />
           </div>
+
+          <div className={s.center}>
+            <Gallery
+              images={images}
+              priority
+              placeholderThumbnails={productPage.placeholder ? 5 : 0}
+            />
+          </div>
+
+          <div className={s.right}>
+            <SpecColumns
+              className={s.specs}
+              columns={[
+                [<SpecValue key="karat" slot="karat" fallback={karat} />],
+                [
+                  <SpecValue
+                    key="thickness"
+                    slot="thickness"
+                    fallback={thickness}
+                  />,
+                ],
+                [<SpecValue key="length" slot="length" fallback={length} />],
+                [weight],
+              ]}
+            />
+            <div className={s.rightFooter}>
+              <div className={s.details}>
+                <Accordion title="Materials + Specifications">
+                  {productPage.materialsAndSpecifications ? (
+                    <CustomPortableText
+                      value={productPage.materialsAndSpecifications}
+                    />
+                  ) : null}
+                </Accordion>
+                <Accordion title="Shipping, Returns + Warranties">
+                  {productPage.shippingReturnsWarranty ? (
+                    <CustomPortableText
+                      value={productPage.shippingReturnsWarranty}
+                    />
+                  ) : null}
+                </Accordion>
+              </div>
+              <CartButton
+                handle={params.slug}
+                product={shopifyProduct}
+                demo={demo}
+                price={price}
+                className={s.rightButton}
+              />
+            </div>
+          </div>
         </div>
-      </div>
+      </VariantProvider>
 
       <div className={`grid ${s.band}`}>
         <Band />
