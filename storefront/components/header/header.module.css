@@ -55,19 +55,29 @@
 }
 
 .products {
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
   gap: 20px;
   margin: 0;
   padding: 0;
   list-style: none;
+  white-space: nowrap;
 }
 
 .section {
   min-width: 0;
 }
 
+.custom {
+  grid-column: 2;
+  grid-row: 1;
+}
+
 /* Index on the left, Cart (0) pushed to the right edge */
 .split {
+  grid-column: 3;
+  grid-row: 1;
   display: flex;
   justify-content: space-between;
 }
@@ -75,6 +85,24 @@
 .back,
 .menuButton {
   display: none;
+}
+
+/*
+ * Narrow desktops (768-1279px): the product links no longer fit in the
+ * first column, so "Menu" takes their place and opens the full menu.
+ * Custom, Index and Cart stay on the tile edges.
+ */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .products {
+    display: none;
+  }
+
+  .menuButton {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
 }
 
 @media (max-width: 767px) {

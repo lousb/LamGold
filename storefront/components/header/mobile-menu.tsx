@@ -7,8 +7,9 @@ import { useOverlay } from "../overlays/overlay-context";
 import s from "./mobile-menu.module.css";
 
 /**
- * Mobile only (LAMGOLD Dev Dispatch menu mockup): "Menu" top left opposite
- * Cart on every page, fixed as you scroll. Opens a full-page black menu with "Close" in
+ * Mobile (LAMGOLD Dev Dispatch menu mockup): "Menu" top left opposite Cart
+ * on every page, fixed as you scroll. Also used on narrow desktops
+ * (768-1279px), where the product links don't fit in the header bar. Opens a full-page black menu with "Close" in
  * the same spot. The links come from the server (Site Settings).
  */
 export function MobileMenu({

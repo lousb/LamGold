@@ -25,7 +25,14 @@
   display: none;
 }
 
+/* Narrow desktops: "Close" lands where "Menu" sits in the header bar */
 @media (min-width: 768px) {
+  .menu {
+    padding: 26px 30px 52px;
+  }
+}
+
+@media (min-width: 1280px) {
   .menu {
     display: none;
   }

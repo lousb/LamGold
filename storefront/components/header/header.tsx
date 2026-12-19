@@ -61,7 +61,7 @@ export async function Header() {
           ))}
         </ul>
 
-        <div className={`${s.section} ${s.desktop}`}>
+        <div className={`${s.section} ${s.custom} ${s.desktop}`}>
           <OverlayTrigger name="enquiry">Custom</OverlayTrigger>
         </div>
 
