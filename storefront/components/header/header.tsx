@@ -71,6 +71,9 @@ export async function Header() {
 
         <MobileMenu className={s.menuButton}>
           <ul role="list" className={`${m.group} ${m.types}`}>
+            <li>
+              <ShopAllLink activeClassName={m.active} />
+            </li>
             {productTypes.map((type) => (
               <li key={type}>
                 <Link href={`/products?type=${type}`}>{capitalise(type)}</Link>

@@ -66,6 +66,11 @@
   display: block;
 }
 
+/* Shop All while you're on Home, as in the desktop header */
+.active {
+  text-decoration: underline !important;
+}
+
 /* Product types: 69px under the top of "Close" (19px line, 18px lines) */
 .types {
   margin-top: 50px;
