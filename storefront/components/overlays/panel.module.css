@@ -39,7 +39,6 @@
 .left {
   left: 0;
   width: calc((100% - 40px) / 3 + 10px);
-  padding-right: 0;
   transform: translateX(-100%);
 }
 
