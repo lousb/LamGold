@@ -1,8 +1,8 @@
 /*
  * Header
  * Desktop: fixed bar 20px in from each side, 31px tall, 10px padding.
- * Columns follow the three tiles, so Shop All / Custom / Index each sit
- * 20px into tiles 1 / 2 / 3 and Cart sits 20px in from tile 3's right edge.
+ * Shop All sits 10px in from the bar's left edge, Custom and Index start
+ * on the left edges of tiles 2 and 3, Cart 10px in from the bar's right.
  * left/right (not 100vw) keep it off the scrollbar where one is shown.
  * Mobile: no bar - "Menu" top left, "Cart (0)" top right on every page.
  * 16px down puts the cap height 20px from the top.
@@ -18,9 +18,12 @@
 
 .bar {
   display: grid;
-  /* Tile width = (bar content + 20px) / 3; each column = tile + gutter */
+  /*
+   * Tile width T = (bar content + 20px) / 3. Custom starts on tile 2's left
+   * edge (T - 10px in) and Index on tile 3's (2T in).
+   */
   grid-template-columns:
-    calc((100% + 20px) / 3 + 10px)
+    calc((100% + 20px) / 3 - 10px)
     calc((100% + 20px) / 3 + 10px)
     minmax(0, 1fr);
   align-items: center;

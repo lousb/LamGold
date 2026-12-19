@@ -25,7 +25,7 @@ const capitalise = (value: string) =>
 /**
  * Desktop (Home design): fixed bar 20px from the top/left, 100vw - 40px wide,
  * Shop All (Home) / product types / Custom / Index + Cart. Custom and
- * Index start the same distance into tiles 2 and 3 as Shop All does in tile 1.
+ * Index line up with the left edges of tiles 2 and 3.
  * Mobile: "Menu" top left and "Cart (0)" top right on every page. Menu
  * opens the full-page mobile menu.
  */
