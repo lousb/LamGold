@@ -63,4 +63,11 @@
     width: 36px;
     height: auto;
   }
+
+  /* Product pages: along the bottom of the image, one page margin up */
+  .product .thumbnails {
+    top: auto;
+    bottom: var(--grid-margin);
+    transform: translateX(-50%);
+  }
 }
